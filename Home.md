@@ -19,6 +19,9 @@
 </thead>
 <tbody>
 <tr>
+<td>type</td><td>类型</td><td> N </td><td>1表示普通用户,2表示心理咨询师</td>
+</tr>
+<tr>
 <td>phone</td><td>手机号</td><td> N </td><td></td>
 </tr>
 <tr>
@@ -48,6 +51,7 @@
 ### - 参数格式
   {
       "phone": "18811881188", 
+      "type": "1", 
       "password": "123456", 
       "password_repeat": "123456", 
       "real_name": "奥巴马", 
@@ -57,17 +61,9 @@
   }
 
 ### - 请求响应数据格式
-{
-  "success":1,
-  "code":200,
-  "msg":"\u6ce8\u518c\u5e76\u767b\u9646\u6210\u529f",
-  "uid":"9",
-  "real_name":"\u5965\u5df4\u9a6c",
-  "phone":"18980891101",
-  "gender":1,
-  "session_token":
-  "rabr7qm5vr7xyt6v08wr0vi7w"
-}
+{"success":1,"code":200,"msg":"\u6ce8\u518c\u5e76\u767b\u9646\u6210\u529f","uid":"14","type":2,"real_name":"\u771f\u5b9e\u540d\u5b575","phone":"18999009915","gender":1,"token":"e704m557he2gi169lu2os77nr4jt35MTg5OTkwMDk5MTU="}
+
+#### - 注意：type=2时，返回的用户status=0,表示心理咨询师还没有通过审核，前端可以跳转到编辑上传用户证件的页面
 
 ##  2. 发送短信接口（目前是假发送，自己在返回结果里找） ###
     - URL：http://121.40.76.214:1118/api/user/sendVerfiyCode
@@ -147,5 +143,5 @@
   "real_name":"\u5965\u5df4\u9a6c",
   "phone":"18980891101",
   "gender":"1",
-  "session_token":"rabr7qm5vr7xyt6v08wr0vi7w"
+  "token":"rabr7qm5vr7xyt6v08wr0vi7w"
 }
